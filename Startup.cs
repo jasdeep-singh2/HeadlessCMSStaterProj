@@ -1,6 +1,7 @@
 using EPiServer.Cms.Shell;
 using EPiServer.Cms.UI.AspNetIdentity;
 using EPiServer.ContentApi.Core.Configuration;
+using EPiServer.DependencyInjection;
 using EPiServer.Scheduler;
 using EPiServer.ServiceLocation;
 using EPiServer.Web.Routing;
@@ -45,6 +46,7 @@ namespace HeadlessCMSStaterProj
                 options.MaximumSearchResults = 50;
             });
 
+            services.AddContentGraph();
             services.Configure<RazorViewEngineOptions>(options =>
             {
                 options.ViewLocationExpanders.Add(new FeatureViewLocationExpander());
